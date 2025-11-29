@@ -40,3 +40,33 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+
+# === Custom additions for SWE 642 project ===
+
+# Local mock or test server files
+mock-db.json
+json-server.json
+routes.json
+server.js
+server_no_deps.js
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Extra cache/temp
+*.tmp
+*.temp
+*.cache
+
+# VS Code backup and logs
+*.bak
+*.swp
+*.log
+
+# Angular cache directory (newer Angular versions)
+.angular/
+
+

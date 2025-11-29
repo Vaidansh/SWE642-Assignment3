@@ -1,0 +1,114 @@
+<div class="card">
+  <h2>Student Survey</h2>
+
+  <form [formGroup]="surveyForm" (ngSubmit)="onSubmit()">
+    <!-- FIRST/LAST NAME -->
+    <div class="row mb-3">
+      <div class="col">
+        <label>First Name *</label>
+        <input class="form-control" formControlName="firstName" />
+      </div>
+
+      <div class="col">
+        <label>Last Name *</label>
+        <input class="form-control" formControlName="lastName" />
+      </div>
+    </div>
+
+    <!-- ADDRESS -->
+    <div class="mb-3">
+      <label>Street *</label>
+      <input class="form-control" formControlName="street" />
+    </div>
+
+    <div class="row mb-3">
+      <div class="col">
+        <label>City *</label>
+        <input class="form-control" formControlName="city" />
+      </div>
+      <div class="col">
+        <label>State *</label>
+        <input class="form-control" formControlName="state" />
+      </div>
+      <div class="col">
+        <label>Zip *</label>
+        <input class="form-control" formControlName="zip" />
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="row mb-3">
+      <div class="col">
+        <label>Phone *</label>
+        <input class="form-control" formControlName="phone" />
+      </div>
+      <div class="col">
+        <label>Email *</label>
+        <input class="form-control" formControlName="email" />
+      </div>
+    </div>
+
+    <!-- DATE -->
+    <div class="mb-3">
+      <label>Date of Survey *</label>
+      <input type="date" class="form-control" formControlName="dateOfSurvey" />
+    </div>
+
+    <!-- LIKED MOST -->
+    <div class="mb-3">
+      <label class="fw-bold">What did you like most?</label>
+      <div class="grid-two">
+        <div class="grid-item" *ngFor="let opt of likedOptions; let i = index">
+          <label class="checkbox-row">
+            <input type="checkbox" [formControl]="likedControls[i]" />
+            <span class="control-label">{{ opt }}</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOW HEARD -->
+    <div class="mb-3">
+      <label class="fw-bold">How did you hear about us?</label>
+      <div class="grid-two">
+        <div class="grid-item" *ngFor="let h of howHeardOptions">
+          <label class="radio-row">
+            <input type="radio" formControlName="howHeard" [value]="h" />
+            <span class="control-label">{{ h }}</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- RECOMMEND -->
+    <div class="mb-3">
+      <label>Would you recommend?</label>
+      <select class="form-control" formControlName="recommend">
+        <option value="">-- Choose --</option>
+        <option *ngFor="let r of recommendOptions" [value]="r">{{ r }}</option>
+      </select>
+    </div>
+
+    <!-- COMMENTS -->
+    <div class="mb-3">
+      <label>Comments</label>
+      <textarea
+        rows="3"
+        class="form-control"
+        formControlName="comments"
+      ></textarea>
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="mt-3">
+      <button class="btn-gmu" type="submit">Submit</button>
+      <button class="btn-gmu-gold ms-2" type="button" (click)="onCancel()">
+        Cancel
+      </button>
+    </div>
+
+    <!-- Alerts -->
+    <div class="success mt-3" *ngIf="successMessage">{{ successMessage }}</div>
+    <div class="error mt-3" *ngIf="errorMessage">{{ errorMessage }}</div>
+  </form>
+</div>

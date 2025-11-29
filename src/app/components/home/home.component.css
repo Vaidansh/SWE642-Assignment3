@@ -1,0 +1,15 @@
+.card {
+  max-width: 800px;
+  padding: 30px;
+  margin: 40px auto;
+  text-align: center;
+}
+
+h2 {
+  color: var(--gmu-green);
+  margin-bottom: 12px;
+}
+
+a {
+  text-decoration: none;
+}

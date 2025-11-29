@@ -1,0 +1,40 @@
+<div class="card">
+  <h2>All Surveys</h2>
+
+  <div *ngIf="loading">Loading...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <table *ngIf="surveys.length" class="table-gmu">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Name</th>
+        <th>Date</th>
+        <th>Recommend</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let s of surveys; let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>{{ s.firstName }} {{ s.lastName }}</td>
+        <td>{{ s.dateOfSurvey | date }}</td>
+        <td>{{ s.recommend }}</td>
+        <td>
+          <button class="btn-gmu-gold btn-sm me-2" (click)="edit(s)">
+            Edit
+          </button>
+          <button class="btn btn-danger btn-sm" (click)="delete(s)">
+            Delete
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!surveys.length && !loading">No surveys recorded yet.</div>
+
+  <div class="mt-3">
+    <a routerLink="/survey" class="btn-gmu">New Survey</a>
+  </div>
+</div>

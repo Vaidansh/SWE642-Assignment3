@@ -1,1 +1,111 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --gmu-green: #006633;
+  --gmu-gold: #ffcc33;
+  --gmu-green-dark: #004d26;
+  --gmu-light-bg: #f9f9f9;
+}
+
+body {
+  background-color: var(--gmu-light-bg);
+  font-family: "Roboto", Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/*GLOBAL CARD*/
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 900px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+/*HEADERS*/
+h2 {
+  color: var(--gmu-green);
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/*BUTTONS */
+.btn-gmu {
+  background-color: var(--gmu-green);
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 6px;
+  transition: 0.2s;
+}
+
+.btn-gmu:hover {
+  background-color: var(--gmu-green-dark);
+  color: white;
+}
+
+.btn-gmu-gold {
+  background-color: var(--gmu-gold);
+  color: black;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 6px;
+}
+
+.btn-danger {
+  border-radius: 6px !important;
+}
+
+/*INPUTS*/
+input,
+textarea,
+select {
+  border-radius: 6px !important;
+  border: 1px solid #cccccc !important;
+}
+
+/*TABLE*/
+.table-gmu {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-gmu th {
+  background-color: var(--gmu-green);
+  color: white;
+  padding: 10px;
+}
+
+.table-gmu td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+/*NAVBAR*/
+.navbar-gmu {
+  background-color: var(--gmu-green);
+  padding: 12px 20px;
+  display: flex;
+  justify-content: flex-start;
+  gap: 20px;
+}
+
+.navbar-gmu a {
+  color: white;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.navbar-gmu a:hover {
+  color: var(--gmu-gold);
+}
+
+/* Error & Success Messages */
+.error {
+  color: #cc0000;
+}
+
+.success {
+  color: var(--gmu-green);
+  font-weight: 500;
+}
